@@ -1023,3 +1023,13 @@ function accountDetailsRequestDeletion() {
     alert("your data has been queued for deletion successfully. during this period of data retention, you may CONTACT THE DEVELOPER if this was an accident and you would like to restore your data.");
     window.location.reload();
 }
+
+document.addEventListener("keydown", function(event) { //CTRL+S to save
+    if (!(event.ctrlKey || event.metaKey)) return;
+    if (!(window.localStorage.temp)) return;
+    if (!(typeof globalThis.backendSave === undefined || globalThis.backendSave === undefined) && !(globalThis.backendSave.closed)) return;
+    if (event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        userSave();
+    }
+});
