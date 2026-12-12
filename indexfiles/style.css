@@ -429,6 +429,10 @@ textarea:focus-visible {
     height: 31px;
 }
 .buttonsColorLess {
-    border-color: color-mix(in oklab, #0000 75%, var(--colorForeground));
+    border-color: color-mix(in oklab, #00000000 75%, var(--colorForeground));
     color: color-mix(in oklab, #00000000 75%, var(--colorForeground));
+}
+.buttonsForeground {
+    border-color: var(--colorForeground);
+    color: var(--colorForeground);
 }

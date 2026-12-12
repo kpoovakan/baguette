@@ -186,6 +186,7 @@ const contentLoggedIn = `
         <div class="mainHeaderButtonsContainer" style="float: none; position: absolute; bottom: 13px; right: 13px;">
             <button onclick="accountDetailsRequestDeletion()" class="mainHeaderButtons mainHeaderLess buttonsColorLess">request data deletion</button>
             <button onclick="window.location.href = '/privacy';" class="mainHeaderButtons mainHeaderLess">privacy policy</button>
+            <button onclick="userSave();" class="mainHeaderButtons mainHeaderLess buttonsForeground">save data to cloud</button>
             <button onclick="accountDetailsClose()" class="mainHeaderButtons">return to Baguette</button>
         </div>
     </dialog>
