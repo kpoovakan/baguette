@@ -30,7 +30,7 @@ Pretty self-explanatory...
 - [x] Fix bug where running uiLoginSetup() as a guest (after updating the dashboard from adding or editing items) it opens the welcome (account+team) dialog every time
 - [x] Add warning for small screens
 - [x] Finish Features section of logged-out page
-- [ ] Add CTRL+S as a keyboard shortcut for saving
+- [x] Add CTRL+S as a keyboard shortcut for saving
 
 
 ## Do This Sometime Within The Next 314 Years
