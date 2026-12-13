@@ -186,7 +186,7 @@ const contentLoggedIn = `
         <div class="mainHeaderButtonsContainer" style="float: none; position: absolute; bottom: 13px; right: 13px;">
             <button onclick="accountDetailsRequestDeletion()" class="mainHeaderButtons mainHeaderLess buttonsColorLess">request data deletion</button>
             <button onclick="window.location.href = '/privacy';" class="mainHeaderButtons mainHeaderLess">privacy policy</button>
-            <button onclick="userSave();" class="mainHeaderButtons mainHeaderLess buttonsForeground">save data to cloud</button>
+            <button onclick="userSave(); accountDetailsSave(this);" class="mainHeaderButtons mainHeaderLess buttonsForeground" id="accountDetailsSave">save data to cloud</button>
             <button onclick="accountDetailsClose()" class="mainHeaderButtons">return to Baguette</button>
         </div>
     </dialog>
@@ -1016,6 +1016,7 @@ function accountDetailsOpen() {
 }
 function accountDetailsClose() {
     document.getElementById("accountDetails").close();
+    document.getElementById("accountDetailsSave").innerText = "save data to cloud";
 }
 function accountDetailsSetup(data = {}) {
     if ((!data.info) || (data.info === undefined)) {
@@ -1055,6 +1056,9 @@ function accountDetailsRequestDeletion() {
     userSave();
     alert("your data has been queued for deletion successfully. during this period of data retention, you may CONTACT THE DEVELOPER if this was an accident and you would like to restore your data.");
     window.location.reload();
+}
+function accountDetailsSave(thisElement) {
+    thisElement.innerText = "saving...";
 }
 
 document.addEventListener("keydown", function(event) { //CTRL+S to save

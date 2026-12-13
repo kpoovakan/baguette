@@ -44,6 +44,7 @@ window.addEventListener("message", (event) => {
         }, worker);
         backendSave.close();
         saveNowButton(0);
+        document.getElementById("accountDetailsSave").innerText = "saved to cloud!";
     }
 });
 
