@@ -223,7 +223,7 @@ window.addEventListener("load", function() {
     }
     if (window.location.href === "https://baguette.katanya.dev") {
         clouddataLogin();
-        //return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
+        return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
     }
     globalThis.temp = window.localStorage.getItem("temp");
     globalThis.temp = JSON.parse(globalThis.temp);
@@ -253,6 +253,7 @@ window.addEventListener("beforeunload", (event) => {
 
 function clouddataLogin() {
     userLogin();
+    //uiLoginSetup();
 }
 function clouddataLogout() {
     const confirmLogout = window.confirm("are you sure you want to log out? unsaved changes will be permanently lost.");
