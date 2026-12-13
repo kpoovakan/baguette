@@ -439,7 +439,7 @@ function colorCoding(data) { // pass the entire received thing as the data, not 
     const pink = colorSpan("pink", dataColors);
     const orange = colorSpan("orange", dataColors);
     divColors.appendChild(yellow);
-    console.log(divColors);
+    //console.log(divColors);
     divColors.appendChild(green);
     divColors.appendChild(teal);
     divColors.appendChild(purple);
