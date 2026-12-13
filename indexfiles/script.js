@@ -655,7 +655,12 @@ function addItem(column, data) { //actually adds the items
     next.appendChild(paid);
     const delivery = document.createElement("p");
     delivery.className = "str";
-    delivery.innerText = `delivery ${data.hour}\:${data.minute} ${data.clock.toUpperCase()} on ${data.month}/${data.day}`;
+    if (String(data.minute).length == 1) {
+        var minute = "0" + String(data.minute);
+    } else {
+        var minute = String(data.minute);
+    }
+    delivery.innerText = `delivery ${data.hour}\:${minute} ${data.clock.toUpperCase()} on ${data.month}/${data.day}`;
     const stage = document.createElement("p");
     stage.innerText = data.stage;
     if ((!(data.other == "")) && (!(data.other == null)) && (!(data.other == undefined))) {
