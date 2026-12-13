@@ -248,7 +248,10 @@ window.addEventListener("load", function() {
             //document.getElementById("clouddataFetch").showModal();
         }
         //clouddataLoginComplete();
-        if (!popupsAllowed) document.getElementById("clouddataFetch").showModal();
+        if (!popupsAllowed) {
+            clouddataLoginComplete();
+            document.getElementById("clouddataFetch").showModal();
+        }
     } else clouddataLoginComplete();
 });
 window.addEventListener("beforeunload", (event) => {
