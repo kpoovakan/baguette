@@ -222,8 +222,13 @@ window.addEventListener("load", function() {
         return;
     }
     if (window.location.href === "https://baguette.katanya.dev") {
-        clouddataLogin();
-        return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
+        const popupsAllowed = testPopups();
+        if (popupsAllowed) {
+            clouddataLogin();
+            return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
+        } else {
+            document.getElementById("clouddataFetch").showModal();
+        }
     }
     globalThis.temp = window.localStorage.getItem("temp");
     globalThis.temp = JSON.parse(globalThis.temp);
@@ -1048,9 +1053,3 @@ function testPopups() { //checks if allowed to open pop-ups without user interac
         return true;
     }
 }
-window.addEventListener("load", function() {
-    const popupsAllowed = testPopups();
-    if (popupsAllowed) {
-
-    }
-});
