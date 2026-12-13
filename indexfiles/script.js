@@ -221,7 +221,7 @@ window.addEventListener("load", function() {
         globalThis.temp = {};
         return;
     }
-    if (window.location.href === "https://baguette.katanya.dev") {
+    if (window.location.href === "https://baguette.katanya.dev/" || window.location.href === "https://baguette.katanya.dev") {
         const popupsAllowed = testPopups();
         console.log(popupsAllowed);
         if (popupsAllowed) {
