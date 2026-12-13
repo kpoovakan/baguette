@@ -193,6 +193,11 @@ const contentLoggedIn = `
 
     <dialog id="clouddataFetch">
         <p class="str" tabindex="-1" autofocus>fetch and sync clouddata</p>
+        <p>due to browser restrictions, we are currently unable to check for incoming clouddata when Baguette loads, which could cause syncing errors if another team member edits your clouddata. to stop showing this warning and stop showing requests for manual fetching, please open your browser settings and give Baguette specific permission to open pop-ups.</p>
+        <div class="div class="mainHeaderButtonsContainer" style="float: none; position: absolute; bottom: 13px; right: 13px;">
+            <button onclick="this.parentNode.close()" class="mainHeaderButtons mainHeaderLess">keep my local data and close this warning</button>
+            <button onclick="this.innerText = "please wait..."; clouddataLogin(); this.parentNode.close();" class="mainHeaderButtons">fetch incoming clouddata</button>
+        </div>
     </dialog>
 
     <dialog id="screenWarning">
