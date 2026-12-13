@@ -186,7 +186,7 @@ const contentLoggedIn = `
         <div class="mainHeaderButtonsContainer" style="float: none; position: absolute; bottom: 13px; right: 13px;">
             <button onclick="accountDetailsRequestDeletion()" class="mainHeaderButtons mainHeaderLess buttonsColorLess">request data deletion</button>
             <button onclick="window.location.href = '/privacy';" class="mainHeaderButtons mainHeaderLess">privacy policy</button>
-            <button onclick="userSave(); accountDetailsSave(this);" class="mainHeaderButtons mainHeaderLess buttonsForeground" id="accountDetailsSave">save data to cloud</button>
+            <button onclick="accountDetailsSave(this); userSave();" class="mainHeaderButtons mainHeaderLess buttonsForeground" id="accountDetailsSave">save data to cloud</button>
             <button onclick="accountDetailsClose()" class="mainHeaderButtons">return to Baguette</button>
         </div>
     </dialog>
@@ -249,7 +249,7 @@ window.addEventListener("load", function() {
         }
         clouddataLoginComplete();
         if (!popupsAllowed) document.getElementById("clouddataFetch").showModal();
-    }
+    } else clouddataLoginComplete();
 });
 window.addEventListener("beforeunload", (event) => {
     if (globalThis.unsaved) {
