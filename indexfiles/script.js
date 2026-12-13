@@ -237,7 +237,7 @@ window.addEventListener("load", function() {
     } else clouddataLoginComplete();
 });
 window.addEventListener("beforeunload", (event) => {
-    if (globalThis.confirmLogout || (!(globalThis.confirmLogout === undefined))) return;
+    if (globalThis.confirmLogout || (!(globalThis.confirmLogout === undefined))) window.location.reload();
     if (globalThis.unsaved) {
         event.preventDefault();
         let legacyMessage = "Are you sure you want to leave Baguette? The changes you made won't be saved."
