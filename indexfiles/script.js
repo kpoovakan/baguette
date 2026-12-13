@@ -4,7 +4,7 @@ const svgAddNew = `
 `;
 const contentLoggedOut = `
             <div class="mainHeader">
-                <h3>Baguette</h3>
+                <h3 tabindex="-1" autofocus>Baguette</h3>
                 <div class="mainHeaderButtonsContainer">
                     <a href="#plans"><button class="mainHeaderButtons mainHeaderLess">view plans</button></a>
                     <button class="mainHeaderButtons" onclick="clouddataLogin()">login&nbsp;<svg xmlns="http://www.w3.org/2000/svg" height="1.0rem" viewBox="0 -960 960 960" fill="currentcolor" style="vertical-align: middle;"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"/></svg></button>
@@ -37,7 +37,7 @@ const contentLoggedOut = `
             <p>Built by <a href="https://kpoovakan.github.io">kpoovakan</a>, Baguette is a web app for professional bakeries.</p>
 `;
 const contentLoggedIn = `
-    <h1 style="margin: 0; color: var(--colorAccent);">Baguette</h1>
+    <h1 style="margin: 0; color: var(--colorAccent);" tabindex="-1" autofocus>Baguette</h1>
     <p class="header">
         <a href="javascript:void(0);" id="saveNowButton" style="pointer-events: none; color: color-mix(in oklab, #00000000 50%, var(--colorForeground));">cloud sync</a>⠀⠀⠀
         <a href="https://github.com/kpoovakan/baguette/blob/main/README.md">help / docs</a>⠀⠀⠀
