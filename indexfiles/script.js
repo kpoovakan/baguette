@@ -223,32 +223,9 @@ window.addEventListener("load", function() {
     }
     if (window.location.href === "https://baguette.katanya.dev/" || window.location.href === "https://baguette.katanya.dev") {
         const popupsAllowed = testPopups();
-        //console.log(popupsAllowed);
         if (popupsAllowed) {
             clouddataLogin();
-            //clouddataLoginComplete();
-            //return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
         } else {
-            /*globalThis.temp = window.localStorage.getItem("temp");
-            if (typeof globalThis.temp === "string") globalThis.temp = JSON.parse(globalThis.temp);
-            uiLoginSetup();
-            let info = window.localStorage.getItem("info");
-            if ((!info) || (info === undefined) || (info === null) || (info == "{}") || (info == {})) {
-                if (!(window.localStorage.getItem("welcome"))) {
-                    document.getElementById("accountDetails").showModal();
-                    window.localStorage.setItem("welcome", 1);
-                }
-            }
-            if (window.innerWidth < 720) {
-                if (!(window.localStorage.getItem("screenWarning"))) {
-                    document.getElementById("screenWarning").showModal();
-                    window.localStorage.setItem("screenWarning", 1);
-                }
-            }*/
-            //document.getElementById("clouddataFetch").showModal();
-        }
-        //clouddataLoginComplete();
-        if (!popupsAllowed) {
             clouddataLoginComplete();
             document.getElementById("clouddataFetch").showModal();
         }
