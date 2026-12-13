@@ -17,13 +17,12 @@ window.addEventListener("message", (event) => {
             }
             var idk = JSON.stringify(idk);
         }
-        console.log(idk);
+        console.log(idk); //JSON string
         window.localStorage.setItem("temp", idk);
-        globalThis.temp = JSON.parse(idk);
+        globalThis.temp = JSON.parse(idk); //JSON as JS object
         //window.localStorage.setItem("etag", globalThis.temp.etag);
         //window.localStorage.setItem("sha", globalThis.temp.sha);
         // etag and sha don't seem to be working... fix this later
-        globalThis.temp = idk;
         globalThis.info = data.frontend;
         if (typeof globalThis.info === "object") {
             var json = JSON.stringify(globalThis.info);
@@ -36,7 +35,8 @@ window.addEventListener("message", (event) => {
         }
         window.localStorage.setItem("info", json);
         globalThis.info = json;
-        window.location.reload();
+        //window.location.reload();
+        clouddataLoginComplete();
     } else if (data && data.type === 'GITHUB_SAVE_SUCCESS') {
         globalThis.backendSave.postMessage({
             type: "GITHUB_SAVE_SEND",

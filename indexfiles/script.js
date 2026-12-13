@@ -226,14 +226,43 @@ window.addEventListener("load", function() {
         console.log(popupsAllowed);
         if (popupsAllowed) {
             clouddataLogin();
-            return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
+            //clouddataLoginComplete();
+            //return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
         } else {
+            /*globalThis.temp = window.localStorage.getItem("temp");
+            if (typeof globalThis.temp === "string") globalThis.temp = JSON.parse(globalThis.temp);
             uiLoginSetup();
-            document.getElementById("clouddataFetch").showModal();
+            let info = window.localStorage.getItem("info");
+            if ((!info) || (info === undefined) || (info === null) || (info == "{}") || (info == {})) {
+                if (!(window.localStorage.getItem("welcome"))) {
+                    document.getElementById("accountDetails").showModal();
+                    window.localStorage.setItem("welcome", 1);
+                }
+            }
+            if (window.innerWidth < 720) {
+                if (!(window.localStorage.getItem("screenWarning"))) {
+                    document.getElementById("screenWarning").showModal();
+                    window.localStorage.setItem("screenWarning", 1);
+                }
+            }*/
+            //document.getElementById("clouddataFetch").showModal();
         }
+        clouddataLoginComplete();
+        if (!popupsAllowed) document.getElementById("clouddataFetch").showModal();
     }
+});
+window.addEventListener("beforeunload", (event) => {
+    if (globalThis.unsaved) {
+        event.preventDefault();
+        let legacyMessage = "Are you sure you want to leave Baguette? The changes you made won't be saved."
+        event.returnValue = legacyMessage;
+        return legacyMessage;
+    }
+});
+
+function clouddataLoginComplete() {
     globalThis.temp = window.localStorage.getItem("temp");
-    globalThis.temp = JSON.parse(globalThis.temp);
+    if (typeof globalThis.temp === "string") globalThis.temp = JSON.parse(globalThis.temp);
     uiLoginSetup();
     let info = window.localStorage.getItem("info");
     if ((!info) || (info === undefined) || (info === null) || (info == "{}") || (info == {})) {
@@ -248,16 +277,7 @@ window.addEventListener("load", function() {
             window.localStorage.setItem("screenWarning", 1);
         }
     }
-});
-window.addEventListener("beforeunload", (event) => {
-    if (globalThis.unsaved) {
-        event.preventDefault();
-        let legacyMessage = "Are you sure you want to leave Baguette? The changes you made won't be saved."
-        event.returnValue = legacyMessage;
-        return legacyMessage;
-    }
-});
-
+}
 function clouddataLogin() {
     userLogin();
     //uiLoginSetup();
