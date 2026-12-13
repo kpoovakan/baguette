@@ -191,6 +191,10 @@ const contentLoggedIn = `
         </div>
     </dialog>
 
+    <dialog id="clouddataFetch">
+        <p class="str" tabindex="-1" autofocus>fetch and sync clouddata</p>
+    </dialog>
+
     <dialog id="screenWarning">
         <p class="str">warning</p>
         <p>your screen width is small and may not work well with Baguette. if possible, please rotate your device to a landscape orientation. you will not see this warning again.</p>
@@ -215,15 +219,15 @@ window.addEventListener("load", function() {
         document.getElementById("contentMain").innerHTML = contentLoggedOut;
         document.getElementById("contentMain").style.width = "70vw";
         globalThis.temp = {};
-    } else {
-        if (window.location.href === "https://baguette.katanya.dev") {
-            clouddataLogin();
-            return;
-        }
-        globalThis.temp = window.localStorage.getItem("temp");
-        globalThis.temp = JSON.parse(globalThis.temp);
-        uiLoginSetup();
+        return;
     }
+    if (window.location.href === "https://baguette.katanya.dev") {
+        clouddataLogin();
+        //return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
+    }
+    globalThis.temp = window.localStorage.getItem("temp");
+    globalThis.temp = JSON.parse(globalThis.temp);
+    uiLoginSetup();
     let info = window.localStorage.getItem("info");
     if ((!info) || (info === undefined) || (info === null) || (info == "{}") || (info == {})) {
         if (!(window.localStorage.getItem("welcome"))) {
@@ -249,7 +253,6 @@ window.addEventListener("beforeunload", (event) => {
 
 function clouddataLogin() {
     userLogin();
-    uiLoginSetup();
 }
 function clouddataLogout() {
     const confirmLogout = window.confirm("are you sure you want to log out? unsaved changes will be permanently lost.");
@@ -1033,5 +1036,20 @@ document.addEventListener("keydown", function(event) { //CTRL+S to save
     if (event.key.toLowerCase() === "s") {
         event.preventDefault();
         userSave();
+    }
+});
+function testPopups() { //checks if allowed to open pop-ups without user interaction
+    const testWindow = window.open("", "_blank", "width=1,height=1,left=314159,top=314159");
+    if ((!testWindow) || testWindow.closed) {
+        return false;
+    } else {
+        testWindow.close();
+        return true;
+    }
+}
+window.addEventListener("load", function() {
+    const popupsAllowed = testPopups();
+    if (popupsAllowed) {
+
     }
 });
