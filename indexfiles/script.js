@@ -228,6 +228,7 @@ window.addEventListener("load", function() {
             clouddataLogin();
             return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
         } else {
+            uiLoginSetup();
             document.getElementById("clouddataFetch").showModal();
         }
     }
