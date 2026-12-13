@@ -237,7 +237,7 @@ window.addEventListener("load", function() {
     } else clouddataLoginComplete();
 });
 window.addEventListener("beforeunload", (event) => {
-    if (globalThis.confirmLogout || (!(globalThis.confirmLogout === undefined))) window.location.reload();
+    //if (globalThis.confirmLogout || (!(globalThis.confirmLogout === undefined))) window.location.reload();
     if (globalThis.unsaved) {
         event.preventDefault();
         let legacyMessage = "Are you sure you want to leave Baguette? The changes you made won't be saved."
@@ -273,14 +273,14 @@ function clouddataLogout() {
     if (!confirmLogout) {
         return;
     }
-    console.log("about to logout");
+    globalThis.unsaved = false;
     window.localStorage.removeItem("temp");
     window.localStorage.removeItem("sha");
     window.localStorage.removeItem("etag");
     window.localStorage.removeItem("info");
-    console.log("items removed");
-    window.location.reload();
-    console.log("should reload...");
+    document.getElementById("contentMain").innerHTML = contentLoggedOut;
+    document.getElementById("contentMain").style.width = "70vw";
+    //window.location.reload();
 }
 function clouddataFetchGo(thisElement) {
     thisElement.innerText = "please wait...";
