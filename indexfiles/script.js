@@ -196,7 +196,7 @@ const contentLoggedIn = `
     </dialog>
 
     <dialog id="screenWarning">
-        <p class="str">warning</p>
+        <p class="str" tabindex="-1" autofocus>warning</p>
         <p>your screen width is small and may not work well with Baguette. if possible, please rotate your device to a landscape orientation. you will not see this warning again.</p>
         <button onclick="this.parentNode.close()">okay</button>
     </dialog>
