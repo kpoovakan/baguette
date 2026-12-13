@@ -237,6 +237,7 @@ window.addEventListener("load", function() {
     } else clouddataLoginComplete();
 });
 window.addEventListener("beforeunload", (event) => {
+    if (globalThis.confirmLogout || (!(globalThis.confirmLogout === undefined))) return;
     if (globalThis.unsaved) {
         event.preventDefault();
         let legacyMessage = "Are you sure you want to leave Baguette? The changes you made won't be saved."
@@ -268,7 +269,7 @@ function clouddataLogin() {
     //uiLoginSetup();
 }
 function clouddataLogout() {
-    const confirmLogout = window.confirm("are you sure you want to log out? unsaved changes will be permanently lost.");
+    globalThis.confirmLogout = window.confirm("are you sure you want to log out? unsaved changes will be permanently lost.");
     if (!confirmLogout) {
         return;
     }
