@@ -223,6 +223,7 @@ window.addEventListener("load", function() {
     }
     if (window.location.href === "https://baguette.katanya.dev") {
         const popupsAllowed = testPopups();
+        console.log(popupsAllowed);
         if (popupsAllowed) {
             clouddataLogin();
             return; //never gonna happen because clouddataLogin triggers userLogin and userLogin triggers login and login triggers message receiving which triggers window reloading
