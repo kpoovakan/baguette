@@ -223,7 +223,7 @@ window.addEventListener("load", function() {
     }
     if (window.location.href === "https://baguette.katanya.dev/" || window.location.href === "https://baguette.katanya.dev") {
         const popupsAllowed = testPopups();
-        console.log(popupsAllowed);
+        //console.log(popupsAllowed);
         if (popupsAllowed) {
             clouddataLogin();
             //clouddataLoginComplete();
@@ -247,7 +247,7 @@ window.addEventListener("load", function() {
             }*/
             //document.getElementById("clouddataFetch").showModal();
         }
-        clouddataLoginComplete();
+        //clouddataLoginComplete();
         if (!popupsAllowed) document.getElementById("clouddataFetch").showModal();
     } else clouddataLoginComplete();
 });
