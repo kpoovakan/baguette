@@ -272,11 +272,14 @@ function clouddataLogout() {
     if (!confirmLogout) {
         return;
     }
+    console.log("about to logout");
     window.localStorage.removeItem("temp");
     window.localStorage.removeItem("sha");
     window.localStorage.removeItem("etag");
     window.localStorage.removeItem("info");
+    console.log("items removed");
     window.location.reload();
+    console.log("should reload...");
 }
 function clouddataFetchGo(thisElement) {
     thisElement.innerText = "please wait...";
