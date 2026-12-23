@@ -733,6 +733,12 @@ function itemAddPressed() { //grabs data from itemAdd dialog then runs addItem()
             return;
         }
     }
+    // check for not-allowed symbols
+    const btoaNotAllowed = !/^[\x20-\x7e\r\n\t]*$/.test(allInputs);
+    if (btoaNotAllowed) {
+        alert("it looks like an invalid special character has been used. please do not use invalid special characters.");
+        return;
+    }
     //convert some data into the format required
     var paid = JSON.parse(paid);
     var hour = time.at(0).toString() + time.at(1).toString();
@@ -942,6 +948,12 @@ function itemEditPressed() {
             alert("sorry, but the word \"prototype\" cannot be used. please find a synonym.");
             return;
         }
+    }
+    // check for not-allowed symbols
+    const btoaNotAllowed = !/^[\x20-\x7e\r\n\t]*$/.test(allInputs);
+    if (btoaNotAllowed) {
+        alert("it looks like an invalid special character has been used. please do not use invalid special characters.");
+        return;
     }
     //convert some data into the format required
     var paid = JSON.parse(paid);
