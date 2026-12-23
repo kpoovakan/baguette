@@ -172,6 +172,7 @@ const contentLoggedIn = `
         </div>
         <div class="addItemFlex">
             <button onclick="itemEditPressed()" style="flex: 2;">save changes to Baguette</button>
+            <button onclick="itemEditDelete()" style="flex: 1;">delete item</button>
             <button onclick="itemEditClose()" style="flex: 1;">cancel changes</button>
         </div>
         <p style="display: none;" id="editHold">this temporarily holds information, like the item id</p>
@@ -1010,6 +1011,20 @@ function itemEditStage(thisElement) {
     } else {
         document.getElementById("editStageCustom").style.display = "none";
     }
+}
+function itemEditDelete() {
+    const itemName = document.getElementById("editName").value;
+    const confirm = window.confirm(`you are about to delete ${itemName} from your Baguette dashboard. press ok to confirm, or press CANCEL to cancel.`);
+    if (!confirm) return;
+    const info = document.getElementById("editHold");
+    const itemId = info.dataset.id;
+    const year = info.dataset.year;
+    const month = info.dataset.month;
+    const day = info.dataset.day;
+    delete globalThis.temp[year][month][day][itemId];
+    updateLocalStorage();
+    uiLoginSetup();
+    saveNowButton(1);
 }
 
 function updateLocalStorage(newData = globalThis.temp) {
