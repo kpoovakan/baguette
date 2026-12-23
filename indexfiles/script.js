@@ -869,6 +869,7 @@ function itemEditOpen(thisItem) {
     newValue("editColor", color);
     newValue("editOther", other);
     document.getElementById("editCheck").src = `/indexfiles/${check}.svg`;
+    //store some data in an invisible element for later referencing
     const editHold = document.getElementById("editHold");
     editHold.dataset.id = content["id"];
     editHold.dataset.column = thisItem.parentNode.id.at(-1);
@@ -987,6 +988,13 @@ function itemEditPressed() {
     console.log(taskDay);
     console.groupEnd();
     console.groupEnd();
+    // check if the item was moved from one place on the dashboard to another, and if so, move (delete the previous) the item
+    const prevStorage = document.getElementById("editHold");
+    const prevYear = prevStorage.dataset.year;
+    const prevMonth = prevStorage.dataset.month;
+    const prevDay = prevStorage.dataset.day;
+    const sameLocation = ( (String(taskYear) == String(prevYear)) && (String(taskMonth) == String(prevMonth)) && (String(taskDay) == String(prevDay)) );
+    if (!sameLocation) delete globalThis.temp[prevYear][prevMonth][prevDay][itemId];
     //add item to globalThis.temp
     globalThis.temp[taskYear] = globalThis.temp[taskYear] || {};
     globalThis.temp[taskYear][taskMonth] = globalThis.temp[taskYear][taskMonth] || {};
