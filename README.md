@@ -1,6 +1,6 @@
 # Baguette
 web app for managing a commercial bakery
-<img src="demo/v1/thumb.png" width="100%" alt="demo preview" />
+<img src="demo/magazine.jpg" width="100%" alt="demo preview" />
 
 ## Intro
 Built with small businesses in mind, Baguette is a web app for managing your commercial bakery. Organize orders and plan baking times for every item, and save all data to the cloud to sync across multiple devices. The [current demo](https://baguette.katanya.dev/) features a dashboard where users can add and manage their bakery orders with the following order details:
