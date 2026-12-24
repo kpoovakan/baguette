@@ -1,6 +1,6 @@
 # Baguette
 web app for managing a commercial bakery
-<img src="demo/magazine.jpg" width="100%" alt="demo preview" />
+<img src="demo/thumb.png" width="100%" alt="demo preview" />
 
 ## Intro
 Built with small businesses in mind, Baguette is a web app for managing your commercial bakery. Organize orders and plan baking times for every item, and save all data to the cloud to sync across multiple devices. The [current demo](https://baguette.katanya.dev/) features a dashboard where users can add and manage their bakery orders with the following order details:
@@ -17,6 +17,11 @@ Bakery items can be rearranged in their column (moved above or below other items
 
 ## Plans
 Baguette is completely free for any bakery! Guests have free access to all of Baguette's tools. A guest's saved clouddata may be overrided by other guests or deleted by the developer at any time. This plan is built for testing Baguette as a "demo" and is the default plan when you login. Premium users have free access to all of Baguette's tools, plus exclusive features. This plan includes a private clouddata account specifically for your bakery, so that your bakery planning data will not be overrided by Guest users.
+
+##
+<img src="demo/magazine.jpg" width="100%" alt="demo preview" />
+
+##
 
 ## Tech Stack
 All code has been built by [kpoovakan](https://kpoovakan.github.io).
