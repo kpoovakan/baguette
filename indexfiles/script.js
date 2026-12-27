@@ -409,7 +409,8 @@ function getDaysThisWeek(daysInMonth) { // returns an array of the week's days a
         for (let i = 0; i < (secondMonth - 1); i++) {
             //so here, you would get the first day, then the second, then the third, and keep going, until you get the secondMonth variable's day, then you stop. like.. get the i+1 day?
             let day = i + 1;
-            let cur = globalThis.temp[newYear][month];
+            let cur = globalThis.temp[newYear] || undefined;
+            if (!(cur == undefined)) cur = cur[month] || undefined;
             if (cur === undefined) {
                 array.push(undefined);
                 document.getElementById(`day${array.length}`).dataset.tempId = `${newYear} ${String(month).padStart(2, "0")} ${String(day).padStart(2, "0")}`; //don't delete those spaces, this adds custom attribute with identifier for referring back to temp later
