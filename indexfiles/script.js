@@ -354,7 +354,8 @@ function getDaysThisWeek(daysInMonth) { // returns an array of the week's days a
         for (let i = 0; i < 7; i++) {
             let day = Number(currentDay);
             day = day + i;
-            let cur = globalThis.temp[currentYear][currentMonth];
+            let cur = globalThis.temp[currentYear] || {};
+            cur = cur[currentMonth] || {};
             if (cur === undefined) return array;
             cur = cur[day];
             if (cur === undefined) {
@@ -445,6 +446,7 @@ function dayHeaders() {
 }
 function colorCoding(data) { // pass the entire received thing as the data, not just the colors object
     //make the footer at the bottom of dashboard
+    if (typeof data === "string") var data = JSON.parse(data);
     const dataColors = data.colors;
     if ((!dataColors) || dataColors === undefined) return;
     const divColors = document.createElement("p");
